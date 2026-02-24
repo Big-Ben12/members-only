@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' — Members Only' : 'Members Only' %></title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="/">Members Only</a>
+  <div class="nav-links">
+    <% if (user) { %>
+      <span class="nav-user">
+        <%= user.first_name %>
+        <% if (user.is_admin) { %>
+          <span class="badge">Admin</span>
+        <% } else if (user.is_member) { %>
+          <span class="badge">Member</span>
+        <% } %>
+      </span>
+      <form action="/logout" method="POST" style="margin:0;">
+        <button type="submit" class="btn btn-ghost">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/sign-up">Sign up</a>
+    <% } %>
+  </div>
+</nav>

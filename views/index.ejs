@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>The Clubhouse</h1>
+    <p>
+      <% if (!user) { %>
+        Sign in to post messages. Join the club to see who wrote them.
+      <% } else if (!user.is_member) { %>
+        You are posting anonymously. Join the club to see authors.
+      <% } else { %>
+        You are a member. You can see who wrote each message.
+      <% } %>
+    </p>
+  </div>
+
+  <% if (user) { %>
+    <div class="actions">
+      <a href="/new-message" class="btn btn-primary">New message</a>
+      <% if (!user.is_member) { %>
+        <a href="/join" class="btn btn-outline">Join the club</a>
+      <% } %>
+      <% if (!user.is_admin) { %>
+        <a href="/admin" class="btn btn-outline">Become admin</a>
+      <% } %>
+    </div>
+  <% } %>
+
+  <% if (messages && messages.length > 0) { %>
+    <div class="message-list">
+      <% messages.forEach(msg => { %>
+        <div class="message-card">
+          <div class="message-title"><%= msg.title %></div>
+          <div class="message-body"><%= msg.text %></div>
+          <div class="message-footer">
+            <span class="message-meta">
+              <% if (user && user.is_member) { %>
+                <%= msg.first_name %> <%= msg.last_name %> &middot; <%= new Date(msg.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %>
+              <% } else { %>
+                Anonymous
+              <% } %>
+            </span>
+            <% if (user && user.is_admin) { %>
+              <form action="/messages/<%= msg.id %>/delete" method="POST" style="margin:0;" onsubmit="return confirm('Delete this message?')">
+                <button type="submit" class="btn btn-danger">Delete</button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No messages yet. Be the first to post.</p>
+    </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

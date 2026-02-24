@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members Only Clubhouse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+    nav { background: #333; color: white; padding: 1rem; margin: -20px -20px 20px -20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; }
+    nav a:hover { text-decoration: underline; }
+    .message { background: white; padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .message h3 { margin-bottom: 10px; color: #333; }
+    .message p { color: #555; margin-bottom: 10px; }
+    .meta { color: #888; font-size: 0.9em; font-style: italic; }
+    .anonymous { color: #999; }
+    form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    input, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px; }
+    button { background: #333; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #555; }
+    .btn-danger { background: #dc3545; margin-top: 10px; }
+    .btn-danger:hover { background: #c82333; }
+    .error { color: #dc3545; margin-bottom: 10px; }
+    .header { margin-bottom: 20px; }
+    .actions { margin: 20px 0; }
+    .actions a { display: inline-block; margin-right: 10px; padding: 8px 16px; background: #333; color: white; text-decoration: none; border-radius: 4px; }
+    .actions a:hover { background: #555; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <% if (user) { %>
+      <span>Welcome, <%= user.first_name %>!</span>
+      <% if (user.is_member) { %><span> (Member)</span><% } %>
+      <% if (user.is_admin) { %><span> (Admin)</span><% } %>
+      <form action="/logout" method="POST" style="display:inline; margin-left: 15px;">
+        <button type="submit" style="padding: 5px 10px;">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/sign-up">Sign Up</a>
+    <% } %>
+  </nav>
+  
+  <%- body %>
+</body>
+</html>

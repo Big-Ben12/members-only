@@ -1,0 +1,34 @@
+<%- include('partials/header', { title: 'Become admin' }) %>
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>Admin access</h1>
+    <p>Enter the admin passcode to gain the ability to delete messages.</p>
+  </div>
+
+  <div class="form-card">
+
+    <% if (error) { %>
+      <div class="error-list">
+        <p><%= error %></p>
+      </div>
+    <% } %>
+
+    <form action="/admin" method="POST">
+      <div class="form-group">
+        <label for="passcode">Admin passcode</label>
+        <input type="password" id="passcode" name="passcode" placeholder="Enter admin code" required autofocus>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;">Confirm</button>
+    </form>
+
+    <div class="form-footer">
+      <a href="/">Back to home</a>
+    </div>
+
+  </div>
+</div>
+
+<%- include('partials/footer') %>
